@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王奕翔 | 職涯規劃履歷</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── DATA CURSOR ── -->
+<div class="cursor-ring"  id="cursorRing"></div>
+<div class="cursor-dot"   id="cursorDot"></div>
+<div class="cursor-corner tl" id="cTL"></div>
+<div class="cursor-corner tr" id="cTR"></div>
+<div class="cursor-corner bl" id="cBL"></div>
+<div class="cursor-corner br" id="cBR"></div>
+
+<!-- ── NAV ── -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">王奕翔</div>
+  <ul class="nav-links">
+    <li><a href="#hero">首頁</a></li>
+    <li><a href="#about">關於我</a></li>
+    <li><a href="#ucan">職涯測驗</a></li>
+    <li><a href="#job">目標職缺</a></li>
+    <li><a href="#projects">專案</a></li>
+    <li><a href="#bio">自傳</a></li>
+    <li><a href="#plan">規劃</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" title="切換明暗模式" aria-label="切換明暗模式">
+    <span class="icon-moon">🌙</span>
+    <span class="icon-sun">☀️</span>
+  </button>
+  <div class="nav-burger" id="burger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <!-- backgrounds -->
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-particles" id="particles"></div>
+  <!-- HUD corners -->
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <div class="hero-content">
+    <!-- Avatar -->
+    <div class="avatar-wrapper" id="avatarWrapper">
+      <div class="avatar-ring2"></div>
+      <div class="avatar-ring"></div>
+      <img id="avatarImg"
+           src="images/avatar_411312121.png"
+           alt="王奕翔"
+           class="avatar-img"
+           onerror="this.style.display='none';document.getElementById('avatarPlaceholder').style.display='flex';" />
+      <div class="avatar-placeholder" id="avatarPlaceholder" style="display:none;">
+        <span>王</span>
+        <label class="avatar-upload-btn" for="avatarInput" title="上傳頭像">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </label>
+      </div>
+      <div class="avatar-scanline"></div>
+      <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+    </div>
+
+    <!-- Text -->
+    <div class="hero-text">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        <span class="glitch" data-text="資訊管理學系">資訊管理學系</span>
+      </div>
+
+      <h1 class="hero-name">
+        <span class="char-reveal">王</span><span class="char-reveal" style="animation-delay:.09s">奕</span><span class="char-reveal" style="animation-delay:.18s">翔</span>
+      </h1>
+
+      <div class="hero-sub">
+        <span class="hero-sub-text">靜宜大學 · 資管系大二 · 411312121</span>
+      </div>
+
+      <!-- Mini stat bars -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-label">軟體開發</span>
+          <span class="hero-stat-value">PR93</span>
+          <div class="hero-stat-bar"><div class="hero-stat-fill" data-width="93"></div></div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">資訊科技興趣</span>
+          <span class="hero-stat-value">PR38</span>
+          <div class="hero-stat-bar"><div class="hero-stat-fill" data-width="38"></div></div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-label">專業職能均分</span>
+          <span class="hero-stat-value">4.82</span>
+          <div class="hero-stat-bar"><div class="hero-stat-fill" data-width="96.4"></div></div>
+        </div>
+      </div>
+
+      <div class="hero-badges">
+        <span class="badge">軟體開發 PR93</span>
+        <span class="badge">資訊科技興趣 PR38</span>
+        <span class="badge badge-alt">目標：全端工程師</span>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#job" class="btn-primary"><span>查看目標職缺</span></a>
+        <a href="#bio" class="btn-ghost">閱讀自傳</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── 關於我 ── -->
+<section class="section about-section" id="about">
+  <div class="section-header">
+    <span class="section-num">00</span>
+    <h2>關於我</h2>
+    <p class="section-desc">基本資料、技能與能力視覺化</p>
+  </div>
+
+  <!-- 3 equal columns, same height -->
+  <div class="about-grid">
+    <div class="ucan-card reveal">
+      <div class="ucan-card-head">
+        <div><h3>基本資料</h3></div>
+      </div>
+      <div class="bio-meta">
+        <div class="bio-meta-item"><span class="bio-label">姓名</span><span class="bio-meta-value">王奕翔</span></div>
+        <div class="bio-meta-item"><span class="bio-label">系級</span><span class="bio-meta-value">資管二A</span></div>
+        <div class="bio-meta-item"><span class="bio-label">學號</span><span class="bio-meta-value">411312121</span></div>
+        <div class="bio-meta-item"><span class="bio-label">學校</span><span class="bio-meta-value">靜宜大學</span></div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <div class="bio-skills-label">技術能力</div>
+        <div class="bio-skills-tag">
+          <span>HTML/CSS</span><span>JavaScript</span>
+          <span>Python</span><span>SQL</span><span>Git</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ucan-card reveal" style="animation-delay:.1s">
+      <h3 style="font-family:var(--font-display);font-size:1rem;margin-bottom:1.2rem;color:var(--text);">技能熟練度</h3>
+      <canvas id="skillRadar"></canvas>
+    </div>
+
+    <div class="ucan-card reveal" style="animation-delay:.2s">
+      <h3 style="font-family:var(--font-display);font-size:1rem;margin-bottom:1.2rem;color:var(--text);">UCAN 職涯興趣分佈</h3>
+      <canvas id="ucanRadar"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ── UCAN ── -->
+<section class="section ucan-section" id="ucan">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>職涯測驗結果</h2>
+    <p class="section-desc">UCAN 大專校院就業職能平台診斷結果</p>
+  </div>
+
+  <div class="ucan-grid">
+
+    <div class="ucan-card reveal">
+      <div class="ucan-card-head">
+        <div class="ucan-icon">🎯</div>
+        <div>
+          <h3>專業職能診斷</h3>
+          <p>資訊科技 ＞ 軟體開發及程式設計</p>
+        </div>
+        <div class="ucan-overall">
+          <span class="big-score" id="profScore">0</span>
+          <span class="pr-badge" id="profPR">PR0</span>
+        </div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-item"><span>確認軟體開發需求</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">5.0</span></div>
+        <div class="skill-item"><span>系統分析</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">5.0</span></div>
+        <div class="skill-item"><span>系統設計</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">5.0</span></div>
+        <div class="skill-item"><span>程式開發及撰寫</span><div class="bar-track"><div class="bar-fill" data-pct="92"></div></div><span class="s">4.6</span></div>
+        <div class="skill-item"><span>程式測試</span><div class="bar-track"><div class="bar-fill" data-pct="93.4"></div></div><span class="s">4.67</span></div>
+        <div class="skill-item"><span>系統導入</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">5.0</span></div>
+        <div class="skill-item"><span>技術文件撰寫</span><div class="bar-track"><div class="bar-fill" data-pct="80"></div></div><span class="s">4.0</span></div>
+        <div class="skill-item"><span>產品維護與客服</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">5.0</span></div>
+      </div>
+    </div>
+
+    <div class="ucan-card reveal" style="animation-delay:.1s">
+      <div class="ucan-card-head">
+        <div class="ucan-icon">⚡</div>
+        <div>
+          <h3>職場共通職能診斷</h3>
+          <p>8項職場核心能力</p>
+        </div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-item"><span>資訊科技應用</span><div class="bar-track"><div class="bar-fill" data-pct="80"></div></div><span class="s">4.0 ★</span></div>
+        <div class="skill-item"><span>持續學習</span><div class="bar-track"><div class="bar-fill bar-mid" data-pct="71.4"></div></div><span class="s">3.57</span></div>
+        <div class="skill-item"><span>團隊合作</span><div class="bar-track"><div class="bar-fill bar-mid" data-pct="65.8"></div></div><span class="s">3.29</span></div>
+        <div class="skill-item"><span>問題解決</span><div class="bar-track"><div class="bar-fill bar-low" data-pct="60"></div></div><span class="s">3.0</span></div>
+        <div class="skill-item"><span>工作責任及紀律</span><div class="bar-track"><div class="bar-fill bar-low" data-pct="60"></div></div><span class="s">3.0</span></div>
+        <div class="skill-item"><span>溝通表達</span><div class="bar-track"><div class="bar-fill bar-low" data-pct="57.2"></div></div><span class="s">2.86</span></div>
+        <div class="skill-item"><span>創新</span><div class="bar-track"><div class="bar-fill bar-low" data-pct="56.6"></div></div><span class="s">2.83</span></div>
+        <div class="skill-item"><span>人際互動</span><div class="bar-track"><div class="bar-fill bar-low" data-pct="56.6"></div></div><span class="s">2.83</span></div>
+      </div>
+    </div>
+
+    <div class="ucan-card ucan-card-wide reveal" style="animation-delay:.2s">
+      <div class="ucan-card-head">
+        <div class="ucan-icon">🧭</div>
+        <div>
+          <h3>職業興趣探索</h3>
+          <p>Holland 職業性格代碼：<strong>RI</strong>（實用型 × 研究型）</p>
+        </div>
+      </div>
+      <div class="interest-grid">
+        <div class="interest-item highlight"><span class="interest-label">資訊科技</span><span class="interest-pr" id="pr-it">PR 0</span></div>
+        <div class="interest-item highlight"><span class="interest-label">科學、技術、工程、數學</span><span class="interest-pr" id="pr-stem">PR 0</span></div>
+        <div class="interest-item highlight"><span class="interest-label">司法、法律與公共安全</span><span class="interest-pr" id="pr-law">PR 0</span></div>
+        <div class="interest-item highlight"><span class="interest-label">建築營造</span><span class="interest-pr" id="pr-arch">PR 0</span></div>
+        <div class="interest-item"><span class="interest-label">藝文與影音傳播</span><span class="interest-pr">PR 16</span></div>
+        <div class="interest-item"><span class="interest-label">企業經營管理</span><span class="interest-pr">PR 13</span></div>
+      </div>
+      <div class="ri-summary">
+        <div class="ri-box"><strong>R 實用型</strong>情緒穩定、動手操作、按部就班，喜歡獨立完成具體任務。</div>
+        <div class="ri-box"><strong>I 研究型</strong>善於觀察、分析與推理，喜歡與符號、概念、文字相關工作。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── JOB ── -->
+<section class="section job-section" id="job">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>目標職缺</h2>
+    <p class="section-desc">全端工程師 ／ MIS 資訊系統工程師</p>
+  </div>
+
+  <div class="job-card reveal">
+    <div class="job-card-top">
+      <div class="job-company-logo">FS</div>
+      <div class="job-info">
+        <h3 class="job-title">全端工程師 / MIS 資訊系統工程師</h3>
+        <p class="job-company">目標職務方向｜台中市</p>
+        <div class="job-tags">
+          <span>前端開發</span><span>後端 API</span>
+          <span>資料庫管理</span><span>系統分析</span><span>Git 版控</span>
+        </div>
+      </div>
+      <a class="job-link-btn" href="https://www.104.com.tw/jobs/search/?keyword=%E5%85%A8%E7%AB%AF%E5%B7%A5%E7%A8%8B%E5%B8%AB" target="_blank">搜尋相關職缺 →</a>
+    </div>
+
+    <div class="job-detail-grid">
+      <div class="job-detail-col">
+        <h4>工作內容</h4>
+        <ul>
+          <li>負責前端使用者介面設計與開發</li>
+          <li>開發後端 API，處理資料庫邏輯</li>
+          <li>參與系統架構設計，優化網站效能</li>
+          <li>與團隊協作，進行版本控制（Git）</li>
+          <li>撰寫技術文件與使用手冊</li>
+        </ul>
+      </div>
+      <div class="job-detail-col">
+        <h4>職務需求</h4>
+        <ul>
+          <li>HTML / CSS / JavaScript 前端開發</li>
+          <li>React / Node.js 框架經驗</li>
+          <li>SQL / MongoDB 資料庫設計</li>
+          <li>Git 版本控制</li>
+          <li>有 Docker / AWS 經驗者佳</li>
+        </ul>
+      </div>
+      <div class="job-detail-col">
+        <h4>我的優勢</h4>
+        <ul>
+          <li>UCAN 專業職能 4.82 / PR93</li>
+          <li>Holland Code RI：動手實作 × 分析推理</li>
+          <li>資訊科技應用共通職能最強（PR66）</li>
+          <li>已有實際 GitHub 開源專案</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-match">
+      <h4>我的符合度分析</h4>
+      <div class="match-bars">
+        <div class="match-item"><span>系統分析與設計</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">PR99</span></div>
+        <div class="match-item"><span>程式開發</span><div class="bar-track"><div class="bar-fill" data-pct="90"></div></div><span class="s">PR90</span></div>
+        <div class="match-item"><span>技術文件撰寫</span><div class="bar-track"><div class="bar-fill bar-mid" data-pct="80"></div></div><span class="s">PR85</span></div>
+        <div class="match-item"><span>資訊科技應用</span><div class="bar-track"><div class="bar-fill bar-mid" data-pct="80"></div></div><span class="s">PR66</span></div>
+        <div class="match-item"><span>系統維護與客服</span><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div><span class="s">PR99</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="section projects-section" id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>個人專案</h2>
+    <p class="section-desc">即時同步 GitHub 資料</p>
+  </div>
+  <div class="projects-grid" id="projectsGrid">
+    <div class="project-skeleton"></div>
+    <div class="project-skeleton"></div>
+    <div class="project-skeleton"></div>
+    <div class="project-skeleton"></div>
+  </div>
+</section>
+
+<!-- ── BIO ── -->
+<section class="section bio-section" id="bio">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>自傳</h2>
+    <p class="section-desc">個人背景、能力與職涯規劃</p>
+  </div>
+
+  <div class="bio-layout reveal">
+    <div class="bio-sidebar">
+      <div class="bio-sidebar-inner">
+        <div class="bio-avatar-block">
+          <div class="bio-avatar-small" id="bioAvatarSmall">
+            <img src="images/avatar_411312121.png" alt="王奕翔"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:50%;"
+                 onerror="this.style.display='none';this.parentElement.innerHTML='王';" />
+          </div>
+          <div class="bio-avatar-name">王奕翔</div>
+          <div class="bio-avatar-role">全端 / MIS 工程師</div>
+        </div>
+        <div class="bio-divider"></div>
+        <div class="bio-meta">
+          <div class="bio-meta-item"><span class="bio-label">就讀學校</span><span class="bio-meta-value">靜宜大學 資訊管理學系</span></div>
+          <div class="bio-meta-item"><span class="bio-label">學號</span><span class="bio-meta-value">411312121</span></div>
+          <div class="bio-meta-item"><span class="bio-label">職涯性格</span><span class="bio-meta-value">RI — 實用型 × 研究型</span></div>
+          <div class="bio-meta-item"><span class="bio-label">目標職務</span><span class="bio-meta-value">全端工程師 / MIS 工程師</span></div>
+        </div>
+        <div class="bio-divider"></div>
+        <div>
+          <div class="bio-skills-label">技術能力</div>
+          <div class="bio-skills-tag">
+            <span>HTML/CSS</span><span>JavaScript</span><span>Python</span>
+            <span>SQL</span><span>Git</span><span>系統分析</span><span>資料結構</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bio-body">
+      <div class="bio-section">
+        <h3>個人簡介</h3>
+        <p>我是王奕翔，目前就讀靜宜大學資訊管理學系二年級。說實話，當初填志願的時候沒有太想太多，只知道自己對電腦和網路這些東西有興趣，就這樣進來了。真正讓我確定方向的，是大一開始學程式之後——越寫越覺得有意思，想的問題也越來越多，到現在幾乎每天都會找東西練習。</p>
+        <p>我的 UCAN 專業職能診斷在「軟體開發及程式設計」方向平均達 4.82 分（PR93），其中系統分析、系統設計、系統導入等多項能力均達滿分（PR99），充分反映我在資訊系統開發上的扎實基礎。</p>
+      </div>
+      <div class="bio-section">
+        <h3>學習經歷與專業能力</h3>
+        <p>在學期間，我積極透過課程與自主學習建立多元技術能力。在程式語言方面，修習 C 語言資料結構課程，深入理解陣列、記憶體位址與演算法邏輯；在網頁開發方面，研習 HTML5、CSS3 與 JavaScript，能獨立製作響應式網頁介面。</p>
+        <p>除課堂學習外，我也在課餘時間主動開發個人專案，包括動漫資料 JSON 格式整理工具、Pixiv 爬蟲與資料處理系統、聲音互動 Web App，以及校園資訊整合平台。這些專案皆託管於 GitHub，展現我在前後端開發、API 串接與資料管理方面的實作能力。</p>
+      </div>
+      <div class="bio-section">
+        <h3>職業興趣與個性特質</h3>
+        <p>根據 UCAN 職業興趣探索，我的 Holland 職業性格代碼為 <strong>RI</strong>（實用型＋研究型）。實用型特質使我習慣按部就班、動手操作，能夠穩定地推進專案進度；研究型特質則讓我喜歡深入分析問題、思考架構設計，善於處理複雜的邏輯與符號。</p>
+      </div>
+      <div class="bio-section">
+        <h3>為何適合這個方向</h3>
+        <p>全端工程師與 MIS 工程師的核心職責都在於開發與維護資訊系統，正好契合我在 UCAN 測驗中的優勢。我習慣在動手開發前先充分理解需求、設計架構，這有助於降低返工成本，也能站在使用者角度思考解決方案。</p>
+      </div>
+      <div class="bio-section">
+        <h3>未來充實計畫</h3>
+        <ul class="bio-plan">
+          <li><span class="plan-tag">大二下 · 現在</span>修習資料結構、進階網頁程式設計；自學 React.js；開發個人部落格系統。</li>
+          <li><span class="plan-tag">大三</span>修習軟體工程、雲端運算；參加程式競賽、黑客松；取得 AWS 認證、TOEIC 800+。</li>
+          <li><span class="plan-tag">大四</span>申請暑期實習（科技公司）；完成畢業專題；準備就業面試，以全端 / MIS 工程師為主要目標。</li>
+          <li><span class="plan-tag">弱項補強</span>針對溝通表達（PR6）、人際互動（PR5）積極參與報告、簡報課程，練習清晰傳達技術思路。</li>
+        </ul>
+      </div>
+      <div class="bio-section">
+        <h3>結語</h3>
+        <p>我是一位對技術充滿熱情、踏實學習的資管學生。雖然目前仍在成長階段，但我具備紮實的系統開發基礎與強烈的自主學習動力，也有明確的職涯方向與充實計畫。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 未來規劃 ── -->
+<section class="section plan-section" id="plan">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>未來充實計畫</h2>
+    <p class="section-desc">大學三年的技術養成路線圖</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-year">大二下學期 · 現在</div>
+      <div class="tl-title">🔨 基礎強化期</div>
+      <div class="tl-body"><ul>
+        <li>修習：資料結構、進階網頁程式設計</li>
+        <li>自學：JavaScript 全端開發、React.js</li>
+        <li>專案：開發個人部落格系統</li>
+      </ul></div>
+    </div>
+    <div class="tl-item reveal" style="animation-delay:.15s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">大三</div>
+      <div class="tl-title">🚀 技術深化 &amp; 認證</div>
+      <div class="tl-body"><ul>
+        <li>修習：軟體工程、雲端運算、資料庫系統</li>
+        <li>參加：程式設計競賽、黑客松</li>
+        <li>證照：AWS 認證、TOEIC 800+</li>
+      </ul></div>
+    </div>
+    <div class="tl-item reveal" style="animation-delay:.3s">
+      <div class="tl-dot"></div>
+      <div class="tl-year">大四</div>
+      <div class="tl-title">🎯 實戰 &amp; 求職</div>
+      <div class="tl-body"><ul>
+        <li>申請：暑期實習（科技公司）</li>
+        <li>完成：畢業專題</li>
+        <li>準備：就業面試，以全端工程師為主要目標</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <p>王奕翔 · 靜宜大學 資訊管理學系 · 411312121</p>
+  <div class="footer-links">
+    <a href="https://github.com/AixLnyt" target="_blank">GitHub (AixLnyt)</a>
+    <a href="https://github.com/xuelin123yt" target="_blank">GitHub (xuelin123yt)</a>
+    <a href="mailto:411312121@gm.pu.edu.tw">411312121@gm.pu.edu.tw</a>
+  </div>
+  <p class="footer-copy">© 2026 Wang Yi-Xiang. All rights reserved.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
