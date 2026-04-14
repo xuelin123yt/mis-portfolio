@@ -24,7 +24,6 @@ if (cursorRing && cursorDot) {
 
   document.addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
-    // dot + corners follow instantly
     [cursorDot, cornerTL, cornerTR, cornerBL, cornerBR].forEach(el => {
       if (!el) return;
       el.style.left = mx + 'px';
@@ -32,7 +31,6 @@ if (cursorRing && cursorDot) {
     });
   });
 
-  // ring follows with lag
   function animRing() {
     rx += (mx - rx) * 0.1;
     ry += (my - ry) * 0.1;
@@ -42,7 +40,6 @@ if (cursorRing && cursorDot) {
   }
   animRing();
 
-  // hover expand
   document.querySelectorAll('a, button, .ucan-card, .project-card, .tl-item').forEach(el => {
     el.addEventListener('mouseenter', () => body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => body.classList.remove('cursor-hover'));
@@ -186,32 +183,114 @@ avatarInput?.addEventListener('change', e => {
   reader.readAsDataURL(file);
 });
 
-/* ── GITHUB PROJECTS ── */
-const REPOS = [
-  { owner: 'AixLnyt',     repo: 'Anime-JSON-Format' },
-  { owner: 'AixLnyt',     repo: 'Pixiv' },
-  { owner: 'xuelin123yt', repo: 'Sound-Interaction-App' },
-  { owner: 'xuelin123yt', repo: 'Campus' },
-];
-
+/* ════════════════════════════════════════
+   GITHUB PROJECTS — 即時 API + 靜態備援
+   兩個帳號：AixLnyt、xuelin123yt
+   只顯示指定 repo（白名單），保留原本順序
+════════════════════════════════════════ */
 const LANG_COLORS = {
   JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
   HTML: '#e34c26', CSS: '#563d7c', 'C++': '#f34b7d', C: '#555555',
   Vue: '#41b883', Java: '#b07219', Rust: '#dea584', Go: '#00ADD8',
+  Kotlin: '#A97BFF',
   default: '#8b8fa8',
 };
 const getLangColor = l => LANG_COLORS[l] || LANG_COLORS.default;
 
-async function fetchRepoLangs(owner, repo) {
-  try { const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/languages`); return r.ok ? await r.json() : {}; }
-  catch { return {}; }
-}
+/* 白名單：[owner, repo]，決定顯示哪幾個、以及順序 */
+const REPO_WHITELIST = [
+  ['AixLnyt',      'Anime-JSON-Format'],
+  ['AixLnyt',      'Pixiv'],
+  ['xuelin123yt',  'Sound-Interaction-App'],
+  ['xuelin123yt',  'Campus'],
+];
+
+/* 靜態備援（API 失敗時使用） */
+const FALLBACK_PROJECTS = [
+  {
+    full_name: 'AixLnyt/Anime-JSON-Format',
+    html_url: 'https://github.com/AixLnyt/Anime-JSON-Format',
+    description: '查詢 Anime1.me 提供的 JSON格式 動漫資訊',
+    stargazers_count: 1, forks_count: 0,
+    language: 'Python',
+    updated_at: '2023-11-05T00:00:00Z',
+    langs: { Python: 100 }
+  },
+  {
+    full_name: 'AixLnyt/Pixiv',
+    html_url: 'https://github.com/AixLnyt/Pixiv',
+    description: '利用爬蟲爬取Pixiv插畫(2023)',
+    stargazers_count: 16, forks_count: 0,
+    language: 'Python',
+    updated_at: '2023-01-01T00:00:00Z',
+    langs: { Python: 100 }
+  },
+  {
+    full_name: 'xuelin123yt/Sound-Interaction-App',
+    html_url: 'https://github.com/xuelin123yt/Sound-Interaction-App',
+    description: '專為心智障礙孩童設計的音樂互動 App',
+    stargazers_count: 1, forks_count: 0,
+    language: 'Kotlin',
+    updated_at: '2026-01-08T00:00:00Z',
+    langs: { Kotlin: 98.6, 'C++': 1.4 }
+  },
+  {
+    full_name: 'xuelin123yt/Campus',
+    html_url: 'https://github.com/xuelin123yt/Campus',
+    description: '挺好競賽',
+    stargazers_count: 0, forks_count: 0,
+    language: 'Python',
+    updated_at: '2026-04-14T00:00:00Z',
+    langs: { Python: 100 }
+  },
+];
+
+/* 抓單一 repo 資訊 + languages */
 async function fetchRepo(owner, repo) {
-  const r = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
-  if (!r.ok) throw new Error(r.status);
-  return await r.json();
+  const [repoRes, langRes] = await Promise.all([
+    fetch(`https://api.github.com/repos/${owner}/${repo}`),
+    fetch(`https://api.github.com/repos/${owner}/${repo}/languages`),
+  ]);
+  if (!repoRes.ok) throw new Error(`${owner}/${repo} not found`);
+  const data  = await repoRes.json();
+  const langs = langRes.ok ? await langRes.json() : {};
+  return { ...data, langs };
 }
 
+/* 主入口：嘗試 API，失敗則 fallback */
+async function fetchAllProjects() {
+  try {
+    const results = await Promise.all(
+      REPO_WHITELIST.map(([owner, repo]) => fetchRepo(owner, repo))
+    );
+    return results;
+  } catch (err) {
+    console.warn('GitHub API 失敗，使用靜態備援資料', err);
+    return null; // 觸發 fallback
+  }
+}
+
+/* ── 卡片 3D TILT（統一函式，供所有卡片使用） ── */
+function applyTilt(card) {
+  if (card.dataset.tiltBound) return;
+  card.dataset.tiltBound = '1';
+  card.classList.add('tilt-card');
+  card.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const x  = e.clientX - r.left - r.width  / 2;
+    const y  = e.clientY - r.top  - r.height / 2;
+    const rx = (-y / r.height * 8).toFixed(2);
+    const ry = ( x / r.width  * 8).toFixed(2);
+    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+}
+
+function applyTiltToContainer(container) {
+  container.querySelectorAll('.project-card').forEach(applyTilt);
+}
+
+/* ── 語言 Bar / Dots ── */
 function buildLangBar(langs) {
   const total = Object.values(langs).reduce((a, b) => a + b, 0);
   if (!total) return '';
@@ -227,50 +306,62 @@ function buildLangDots(langs) {
   ).join('');
 }
 
-function buildCard(data, langs, index) {
-  const dots = buildLangDots(langs);
+function buildCard(data, index) {
+  const langs = data.langs || {};
+  const dots  = buildLangDots(langs);
+  const updatedLabel = currentLang === 'zh' ? '更新：' : 'Updated: ';
+  const noDesc       = currentLang === 'zh' ? '暫無描述' : 'No description';
   return `
-  <div class="project-card reveal" style="animation-delay:${index*.1}s">
+  <div class="project-card reveal" style="animation-delay:${index*.1}s;cursor:pointer;" onclick="window.open('${data.html_url}','_blank')">
     <div class="project-card-top">
-      <a class="project-name-link" href="${data.html_url}" target="_blank" rel="noopener">${data.full_name}</a>
-      <a href="${data.html_url}" target="_blank" rel="noopener" style="font-size:.7rem;font-family:var(--font-mono);color:var(--accent);text-decoration:none;white-space:nowrap;">GitHub ↗</a>
+      <span class="project-name-link">${data.full_name}</span>
+      <a href="${data.html_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.7rem;font-family:var(--font-mono);color:var(--accent);text-decoration:none;white-space:nowrap;">GitHub ↗</a>
     </div>
-    <p class="project-desc">${data.description || '暫無描述'}</p>
+    <p class="project-desc">${data.description || noDesc}</p>
     ${buildLangBar(langs)}
     <div class="project-stats">
       <div class="project-stat"><span class="star-icon">★</span>${data.stargazers_count ?? 0}</div>
       <div class="project-stat"><span class="fork-icon">⑂</span>${data.forks_count ?? 0}</div>
       ${data.language ? `<div class="project-stat" style="color:${getLangColor(data.language)}">● ${data.language}</div>` : ''}
-      <div class="project-stat" style="margin-left:auto;font-size:.65rem;">更新：${new Date(data.updated_at).toLocaleDateString('zh-TW')}</div>
+      <div class="project-stat" style="margin-left:auto;font-size:.65rem;">${updatedLabel}${new Date(data.updated_at).toLocaleDateString(currentLang === 'zh' ? 'zh-TW' : 'en-US')}</div>
     </div>
     ${dots ? `<div class="project-langs">${dots}</div>` : ''}
   </div>`;
 }
 
+/* 快取抓到的資料，避免語言切換時重複請求 */
+let cachedProjects = null;
+
 async function loadProjects() {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return;
-  try {
-    const results = await Promise.allSettled(
-      REPOS.map(async ({ owner, repo }, i) => {
-        const [data, langs] = await Promise.all([fetchRepo(owner, repo), fetchRepoLangs(owner, repo)]);
-        return { data, langs, i };
-      })
-    );
-    grid.innerHTML = results.map((r, i) => {
-      if (r.status === 'fulfilled') return buildCard(r.value.data, r.value.langs, i);
-      const { owner, repo } = REPOS[i];
-      return `<div class="project-card reveal" style="animation-delay:${i*.1}s">
-        <a class="project-name-link" href="https://github.com/${owner}/${repo}" target="_blank">${owner}/${repo}</a>
-        <p class="project-desc" style="color:var(--red)">無法載入資料</p></div>`;
-    }).join('');
-    grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    grid.querySelectorAll('.project-card').forEach(el => barObserver.observe(el));
-  } catch {
-    grid.innerHTML = `<div class="project-error">無法載入 GitHub 資料。<a href="https://github.com/AixLnyt" target="_blank">前往 GitHub</a></div>`;
+
+  // 若尚未抓過，先顯示 skeleton 再請求
+  if (!cachedProjects) {
+    grid.innerHTML = `
+      <div class="project-skeleton"></div>
+      <div class="project-skeleton"></div>
+      <div class="project-skeleton"></div>
+      <div class="project-skeleton"></div>`;
+
+    const apiData = await fetchAllProjects();
+    cachedProjects = apiData || FALLBACK_PROJECTS;
   }
+
+  // 渲染卡片
+  grid.innerHTML = cachedProjects.map((p, i) => buildCard(p, i)).join('');
+
+  // 綁定觀察器 & tilt
+  grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  grid.querySelectorAll('.project-card').forEach(el => barObserver.observe(el));
+  applyTiltToContainer(grid);
+
+  // cursor-hover 更新
+  grid.querySelectorAll('.project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => body.classList.remove('cursor-hover'));
+  });
 }
-loadProjects();
 
 /* ── NAV SECTION HIGHLIGHT ── */
 const sectionObserver = new IntersectionObserver((entries) => {
@@ -301,6 +392,7 @@ function getChartColors() {
 function buildCharts() {
   if (typeof Chart === 'undefined') return;
   const c = getChartColors();
+  const isEn = currentLang === 'en';
 
   function makeRadar(id, labels, data, color) {
     const canvas = document.getElementById(id);
@@ -327,13 +419,17 @@ function buildCharts() {
     });
   }
 
+  const skillLabels = isEn
+    ? ['HTML/CSS', 'JavaScript', 'Python', 'SQL', 'Git', 'React (learning)']
+    : ['HTML/CSS', 'JavaScript', 'Python', 'SQL', 'Git', 'React（學習中）'];
+
+  const ucanLabels = isEn
+    ? ['IT', 'Science/Tech/Eng/Math', 'Law & Safety', 'Architecture', 'Marketing', 'Arts & Media']
+    : ['資訊科技', '科學技術工程', '司法法律', '建築營造', '行銷銷售', '藝文影音'];
+
   window._charts = [
-    makeRadar('skillRadar',
-      ['HTML/CSS', 'JavaScript', 'Python', 'SQL', 'Git', 'React（學習中）'],
-      [80, 65, 75, 60, 70, 30], '#6ee7f7'),
-    makeRadar('ucanRadar',
-      ['資訊科技', '科學技術工程', '司法法律', '建築營造', '行銷銷售', '藝文影音'],
-      [38, 35, 21, 12, 17, 16], '#a78bfa'),
+    makeRadar('skillRadar', skillLabels, [80, 65, 75, 60, 70, 30], '#6ee7f7'),
+    makeRadar('ucanRadar',  ucanLabels,  [38, 35, 21, 12, 17, 16], '#a78bfa'),
   ].filter(Boolean);
 }
 
@@ -346,10 +442,8 @@ function rebuildCharts() {
 window.addEventListener('load', buildCharts);
 
 /* ════════════════════════════════════════
-   NEW FEATURES
+   LOADING SCREEN
 ════════════════════════════════════════ */
-
-/* ── LOADING SCREEN ── */
 (function () {
   const screen  = document.getElementById('loadingScreen');
   const textEl  = document.getElementById('loadText');
@@ -374,21 +468,8 @@ window.addEventListener('load', buildCharts);
   setTimeout(nextLine, 100);
 })();
 
-/* ── 3D TILT CARDS ── */
-document.querySelectorAll('.ucan-card, .project-card, .job-card').forEach(card => {
-  card.classList.add('tilt-card');
-  card.addEventListener('mousemove', e => {
-    const r  = card.getBoundingClientRect();
-    const x  = e.clientX - r.left - r.width  / 2;
-    const y  = e.clientY - r.top  - r.height / 2;
-    const rx = (-y / r.height * 8).toFixed(2);
-    const ry = ( x / r.width  * 8).toFixed(2);
-    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
+/* ── 3D TILT — 靜態卡片（非專案）── */
+document.querySelectorAll('.ucan-card, .job-card').forEach(applyTilt);
 
 /* ── SALARY BAR ANIMATION ── */
 const salaryObserver = new IntersectionObserver((entries) => {
@@ -405,7 +486,9 @@ const salaryObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.salary-card, .salary-card-wide').forEach(el => salaryObserver.observe(el));
 
-/* ── LANGUAGE TOGGLE ── */
+/* ════════════════════════════════════════
+   LANGUAGE TOGGLE — FULL BILINGUAL
+════════════════════════════════════════ */
 let currentLang = 'zh';
 const langBtn = document.getElementById('langBtn');
 
@@ -413,6 +496,50 @@ function applyLang(lang) {
   document.querySelectorAll('[data-zh][data-en]').forEach(el => {
     el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
   });
+
+  const navLogo = document.querySelector('.nav-logo');
+  if (navLogo) navLogo.textContent = lang === 'zh' ? '王奕翔' : 'WANG YI-SIANG';
+
+  const glitch = document.querySelector('.glitch');
+  if (glitch) {
+    const txt = lang === 'zh' ? '資訊管理學系' : 'Management Information Systems';
+    glitch.textContent = txt;
+    glitch.dataset.text = txt;
+  }
+
+  const heroNameEl = document.querySelector('.hero-name');
+  if (heroNameEl) {
+    if (lang === 'en') {
+      heroNameEl.innerHTML = `<span class="char-reveal" style="font-size:clamp(2.2rem,5.5vw,5rem);letter-spacing:.04em">WANG YI-SIANG</span>`;
+    } else {
+      heroNameEl.innerHTML = `
+        <span class="char-reveal">王</span>
+        <span class="char-reveal" style="animation-delay:.09s">奕</span>
+        <span class="char-reveal" style="animation-delay:.18s">翔</span>`;
+    }
+  }
+
+  const bioName = document.querySelector('.bio-avatar-name');
+  if (bioName) bioName.textContent = lang === 'zh' ? '王奕翔' : 'Wang Yi-Siang';
+  const bioRole = document.querySelector('.bio-avatar-role');
+  if (bioRole) bioRole.textContent = lang === 'zh' ? '全端 / MIS 工程師' : 'Full-Stack / MIS Engineer';
+
+  const footerMain = document.querySelector('.footer > p:first-child');
+  if (footerMain) footerMain.textContent = lang === 'zh'
+    ? '王奕翔 · 靜宜大學 資訊管理學系 · 411312121'
+    : 'Wang Yi-Siang · Providence University · MIS · 411312121';
+
+  const projDesc = document.querySelector('#projects .section-desc');
+  if (projDesc) projDesc.textContent = lang === 'zh' ? 'GitHub 即時資料' : 'Live GitHub data';
+
+  const scrollSpan = document.querySelector('.scroll-hint > span');
+  if (scrollSpan) scrollSpan.textContent = 'Scroll';
+
+  rebuildCharts();
+
+  // 語言切換只重新渲染卡片文字，資料沿用快取
+  loadProjects();
+
   if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中';
 }
 
@@ -420,6 +547,9 @@ langBtn?.addEventListener('click', () => {
   currentLang = currentLang === 'zh' ? 'en' : 'zh';
   applyLang(currentLang);
 });
+
+/* ── 初始載入專案卡片 ── */
+loadProjects();
 
 /* ── SECTION PAGE TRANSITIONS ── */
 const transObs = new IntersectionObserver((entries) => {

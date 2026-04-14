@@ -168,14 +168,62 @@ body.light .nav { background: rgba(240,242,248,.9); }
 .nav-links a:hover { color: var(--accent); }
 .nav-links a:hover::after { transform: scaleX(1); }
 
-.theme-toggle {
-  display: flex; align-items: center; justify-content: center;
-  width: 46px; height: 46px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--bg3);
-  cursor: pointer; color: var(--text2); font-size: 1.15rem;
-  transition: var(--transition); flex-shrink: 0;
+.theme-toggle{
+  width:72px;
+  height:36px;
+  border-radius:999px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+  position:relative;
+  transition:.25s;
 }
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent); transform: rotate(20deg); }
+
+/* hover 效果 */
+.theme-toggle:hover{
+  border-color:var(--accent);
+  box-shadow:0 0 8px rgba(110,231,247,.4);
+}
+
+/* 滑塊 */
+.theme-slider{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--accent);
+  position:absolute;
+  left:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  font-size:16px;
+}
+
+.icon-sun,
+.icon-moon{
+  position:absolute;
+  width:16px;
+  height:16px;
+  stroke:var(--text2);
+  fill:none;
+  pointer-events:none;
+}
+
+.icon-sun{
+  left:10px;
+}
+
+.icon-moon{
+  right:10px;
+}
+
+/* 切換到 light */
+body.light .theme-slider{
+  transform:translateX(36px);
+}
 .theme-toggle .icon-moon { display: block; }
 .theme-toggle .icon-sun  { display: none; }
 body.light .theme-toggle .icon-moon { display: none; }
@@ -994,4 +1042,55 @@ body.light .bio-avatar-small { box-shadow: 0 0 0 4px rgba(8,145,178,.1); }
 @media (max-width: 375px) {
   .salary-section { padding: 4rem 1rem; }
   .career-map-section { padding: 4rem 1rem; }
+}
+/* ── NAV RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav {
+    padding: 1rem 1.5rem;
+  }
+  .nav.scrolled {
+    padding: .7rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: .9rem 1rem;
+  }
+  .nav-logo {
+    font-size: 1.15rem;
+  }
+  .theme-toggle {
+    width: 56px;
+    height: 30px;
+  }
+  .theme-slider {
+    width: 22px;
+    height: 22px;
+  }
+  body.light .theme-slider {
+    transform: translateX(28px);
+  }
+  .icon-sun, .icon-moon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 375px) {
+  .nav-logo {
+    font-size: 1rem;
+  }
+  .theme-toggle {
+    width: 48px;
+    height: 26px;
+  }
+  .theme-slider {
+    width: 18px;
+    height: 18px;
+    left: 3px;
+  }
+  body.light .theme-slider {
+    transform: translateX(24px);
+  }
 }
