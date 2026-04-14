@@ -11,6 +11,13 @@
 </head>
 <body>
 
+<!-- ── LOADING SCREEN ── -->
+<div id="loadingScreen">
+  <div class="loading-logo">王奕翔</div>
+  <div class="loading-terminal"><span id="loadText">INITIALIZING...</span><span class="cursor-blink"></span></div>
+  <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loadBar"></div></div>
+</div>
+
 <!-- ── DATA CURSOR ── -->
 <div class="cursor-ring"  id="cursorRing"></div>
 <div class="cursor-dot"   id="cursorDot"></div>
@@ -27,16 +34,21 @@
     <li><a href="#about">關於我</a></li>
     <li><a href="#ucan">職涯測驗</a></li>
     <li><a href="#job">目標職缺</a></li>
+    <li><a href="#salary">薪資</a></li>
+    <li><a href="#career-map">職涯圖</a></li>
     <li><a href="#projects">專案</a></li>
     <li><a href="#bio">自傳</a></li>
     <li><a href="#plan">規劃</a></li>
   </ul>
-  <button class="theme-toggle" id="themeToggle" title="切換明暗模式" aria-label="切換明暗模式">
-    <span class="icon-moon">🌙</span>
-    <span class="icon-sun">☀️</span>
-  </button>
-  <div class="nav-burger" id="burger">
-    <span></span><span></span><span></span>
+  <!-- right side: toggle + burger grouped -->
+  <div class="nav-right-group">
+    <button class="theme-toggle" id="themeToggle" title="切換明暗模式" aria-label="切換明暗模式">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <div class="nav-burger" id="burger">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </nav>
 
@@ -140,9 +152,7 @@
   <!-- 3 equal columns, same height -->
   <div class="about-grid">
     <div class="ucan-card reveal">
-      <div class="ucan-card-head">
-        <div><h3>基本資料</h3></div>
-      </div>
+      <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:1.4rem;">基本資料</h3>
       <div class="bio-meta">
         <div class="bio-meta-item"><span class="bio-label">姓名</span><span class="bio-meta-value">王奕翔</span></div>
         <div class="bio-meta-item"><span class="bio-label">系級</span><span class="bio-meta-value">資管二A</span></div>
@@ -152,8 +162,11 @@
       <div style="margin-top:1.5rem;">
         <div class="bio-skills-label">技術能力</div>
         <div class="bio-skills-tag">
-          <span>HTML/CSS</span><span>JavaScript</span>
-          <span>Python</span><span>SQL</span><span>Git</span>
+          <span class="tooltip-wrap"><span>HTML/CSS</span><span class="tooltip-box">靜態網頁、RWD 切版</span></span>
+          <span class="tooltip-wrap"><span>JavaScript</span><span class="tooltip-box">ES6+、DOM 操作、Fetch API</span></span>
+          <span class="tooltip-wrap"><span>Python</span><span class="tooltip-box">資料處理、爬蟲、腳本</span></span>
+          <span class="tooltip-wrap"><span>SQL</span><span class="tooltip-box">MySQL、基本查詢設計</span></span>
+          <span class="tooltip-wrap"><span>Git</span><span class="tooltip-box">版本控制、GitHub 協作</span></span>
         </div>
       </div>
     </div>
@@ -447,9 +460,133 @@
   </div>
 </section>
 
+<!-- ── SALARY COMPARE ── -->
+<section class="salary-section section" id="salary">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 data-zh="薪資期望對比" data-en="Salary Comparison">薪資期望對比</h2>
+    <p class="section-desc" data-zh="市場行情 vs 個人期望｜來源：104、Yourator、CakeResume 2024-2025" data-en="Market vs Expectation | Source: 104, Yourator, CakeResume 2024-2025">市場行情 vs 個人期望｜來源：104、Yourator、CakeResume 2024-2025</p>
+  </div>
+
+  <div class="salary-grid">
+    <!-- Market card -->
+    <div class="ucan-card reveal salary-card">
+      <div class="salary-title" data-zh="市場薪資行情（月薪 NTD）" data-en="Market Monthly Salary (NTD)">市場薪資行情（月薪 NTD）</div>
+      <div class="salary-bar-group">
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="全端工程師 Junior" data-en="Full-stack Junior">全端工程師 Junior</span><span>35,000 ~ 50,000</span></div>
+          <div class="salary-track"><div class="salary-fill" data-pct="70" data-type="market"></div></div>
+        </div>
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="全端工程師 Mid" data-en="Full-stack Mid">全端工程師 Mid</span><span>55,000 ~ 80,000</span></div>
+          <div class="salary-track"><div class="salary-fill" data-pct="88" data-type="market"></div></div>
+        </div>
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="MIS 工程師 Junior" data-en="MIS Engineer Junior">MIS 工程師 Junior</span><span>35,000 ~ 48,000</span></div>
+          <div class="salary-track"><div class="salary-fill" data-pct="66" data-type="market"></div></div>
+        </div>
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="前端工程師 Junior" data-en="Frontend Junior">前端工程師 Junior</span><span>38,000 ~ 55,000</span></div>
+          <div class="salary-track"><div class="salary-fill" data-pct="74" data-type="market"></div></div>
+        </div>
+      </div>
+      <p class="salary-note" data-zh="資料來源：104人力銀行、CakeResume 2024 薪資調查。Junior 通常指 0–2 年工作經驗。" data-en="Source: 104, CakeResume 2024 salary survey. Junior = 0–2 years experience.">資料來源：104人力銀行、CakeResume 2024 薪資調查。Junior 通常指 0–2 年工作經驗。</p>
+    </div>
+
+    <!-- My expectation card -->
+    <div class="ucan-card reveal salary-card" style="animation-delay:.1s">
+      <div class="salary-title" data-zh="個人薪資期望規劃" data-en="Personal Salary Expectation">個人薪資期望規劃</div>
+      <div class="salary-bar-group">
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="畢業初期目標" data-en="Entry Goal">畢業初期目標</span><span style="color:var(--accent)">38,000+</span></div>
+          <div class="salary-track"><div class="salary-fill my" data-pct="52" data-type="mine"></div></div>
+        </div>
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="2 年後目標" data-en="2-Year Goal">2 年後目標</span><span style="color:var(--accent)">50,000+</span></div>
+          <div class="salary-track"><div class="salary-fill my" data-pct="68" data-type="mine"></div></div>
+        </div>
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="5 年後目標" data-en="5-Year Goal">5 年後目標</span><span style="color:var(--accent)">75,000+</span></div>
+          <div class="salary-track"><div class="salary-fill my" data-pct="90" data-type="mine"></div></div>
+        </div>
+        <div class="salary-item">
+          <div class="salary-label"><span data-zh="長期目標（海外 / 外商）" data-en="Long-term (Overseas)">長期目標（海外 / 外商）</span><span style="color:var(--accent)">100,000+</span></div>
+          <div class="salary-track"><div class="salary-fill my" data-pct="100" data-type="mine"></div></div>
+        </div>
+      </div>
+      <p class="salary-note" data-zh="以上為個人目標，實際薪資取決於技術能力、公司規模與市場需求。目前首要任務是累積實力與作品集。" data-en="Personal targets; actual salary depends on skills, company size and market. Top priority now: build skills and portfolio.">以上為個人目標，實際薪資取決於技術能力、公司規模與市場需求。目前首要任務是累積實力與作品集。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CAREER MAP ── -->
+<section class="career-map-section section" id="career-map">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 data-zh="職涯路線圖" data-en="Career Roadmap">職涯路線圖</h2>
+    <p class="section-desc" data-zh="點擊各階段查看技術技能（hover 展開）" data-en="Click each stage to see skills (hover to expand)">點擊各階段查看技術技能（hover 展開）</p>
+  </div>
+
+  <div class="ucan-card reveal career-map-wrap">
+    <div class="career-map" id="careerMap">
+
+      <div class="cm-stage reveal" data-zh="大學在學" data-en="University">
+        <div class="cm-node done">🎓</div>
+        <div class="cm-label" data-zh="大學在學" data-en="University">大學在學</div>
+        <div class="cm-year">2023–2027</div>
+        <div class="cm-skills">
+          <span>HTML/CSS</span><span>JavaScript</span>
+          <span>Python</span><span>SQL</span><span>Git</span>
+        </div>
+      </div>
+
+      <div class="cm-stage reveal" style="animation-delay:.1s">
+        <div class="cm-node active">💼</div>
+        <div class="cm-label" data-zh="暑期實習" data-en="Internship">暑期實習</div>
+        <div class="cm-year">2025–2026</div>
+        <div class="cm-skills">
+          <span>React</span><span>Node.js</span>
+          <span>資料庫</span><span>Git Flow</span>
+        </div>
+      </div>
+
+      <div class="cm-stage reveal" style="animation-delay:.2s">
+        <div class="cm-node">🚀</div>
+        <div class="cm-label" data-zh="Junior Dev" data-en="Junior Dev">Junior Dev</div>
+        <div class="cm-year">2027+</div>
+        <div class="cm-skills">
+          <span>全端開發</span><span>AWS</span>
+          <span>Docker</span><span>CI/CD</span>
+        </div>
+      </div>
+
+      <div class="cm-stage reveal" style="animation-delay:.3s">
+        <div class="cm-node">⚡</div>
+        <div class="cm-label" data-zh="Mid Dev" data-en="Mid Dev">Mid Dev</div>
+        <div class="cm-year">2029+</div>
+        <div class="cm-skills">
+          <span>系統架構</span><span>Tech Lead</span>
+          <span>微服務</span><span>效能優化</span>
+        </div>
+      </div>
+
+      <div class="cm-stage reveal" style="animation-delay:.4s">
+        <div class="cm-node">🌍</div>
+        <div class="cm-label" data-zh="Senior / 海外" data-en="Senior / Global">Senior / 海外</div>
+        <div class="cm-year">2032+</div>
+        <div class="cm-skills">
+          <span>Tech Lead</span><span>系統設計</span>
+          <span>跨國協作</span><span>開源貢獻</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ── FOOTER ── -->
 <footer class="footer">
-  <p>王奕翔 · 靜宜大學 資訊管理學系 · 411312121</p>
+  <p data-zh="王奕翔 · 靜宜大學 資訊管理學系 · 411312121" data-en="Wang Yi-Xiang · Providence University · MIS · 411312121">王奕翔 · 靜宜大學 資訊管理學系 · 411312121</p>
   <div class="footer-links">
     <a href="https://github.com/AixLnyt" target="_blank">GitHub (AixLnyt)</a>
     <a href="https://github.com/xuelin123yt" target="_blank">GitHub (xuelin123yt)</a>
@@ -457,6 +594,9 @@
   </div>
   <p class="footer-copy">© 2026 Wang Yi-Xiang. All rights reserved.</p>
 </footer>
+
+<!-- ── LANGUAGE TOGGLE ── -->
+<button class="lang-btn" id="langBtn" title="切換語言 / Switch Language">EN</button>
 
 <script src="main.js"></script>
 </body>

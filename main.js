@@ -344,3 +344,91 @@ function rebuildCharts() {
 }
 
 window.addEventListener('load', buildCharts);
+
+/* ════════════════════════════════════════
+   NEW FEATURES
+════════════════════════════════════════ */
+
+/* ── LOADING SCREEN ── */
+(function () {
+  const screen  = document.getElementById('loadingScreen');
+  const textEl  = document.getElementById('loadText');
+  const barEl   = document.getElementById('loadBar');
+  if (!screen) return;
+
+  const lines = [
+    'LOADING PROFILE...',
+    'FETCHING GITHUB DATA...',
+    'BUILDING CHARTS...',
+    'READY.',
+  ];
+  let i = 0;
+  function nextLine() {
+    if (!textEl || !barEl) return;
+    textEl.textContent = lines[i] || 'READY.';
+    barEl.style.width  = ((i + 1) / lines.length * 100) + '%';
+    i++;
+    if (i < lines.length) setTimeout(nextLine, 450);
+    else setTimeout(() => screen.classList.add('done'), 500);
+  }
+  setTimeout(nextLine, 100);
+})();
+
+/* ── 3D TILT CARDS ── */
+document.querySelectorAll('.ucan-card, .project-card, .job-card').forEach(card => {
+  card.classList.add('tilt-card');
+  card.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const x  = e.clientX - r.left - r.width  / 2;
+    const y  = e.clientY - r.top  - r.height / 2;
+    const rx = (-y / r.height * 8).toFixed(2);
+    const ry = ( x / r.width  * 8).toFixed(2);
+    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+/* ── SALARY BAR ANIMATION ── */
+const salaryObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.salary-fill[data-pct]').forEach(bar => {
+      if (animatedSet.has(bar)) return;
+      animatedSet.add(bar);
+      setTimeout(() => { bar.style.width = bar.dataset.pct + '%'; }, 250);
+    });
+    salaryObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.salary-card, .salary-card-wide').forEach(el => salaryObserver.observe(el));
+
+/* ── LANGUAGE TOGGLE ── */
+let currentLang = 'zh';
+const langBtn = document.getElementById('langBtn');
+
+function applyLang(lang) {
+  document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+    el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+  });
+  if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中';
+}
+
+langBtn?.addEventListener('click', () => {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  applyLang(currentLang);
+});
+
+/* ── SECTION PAGE TRANSITIONS ── */
+const transObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in');
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('section').forEach(s => {
+  s.classList.add('section-fade');
+  transObs.observe(s);
+});
